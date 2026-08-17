@@ -1,0 +1,198 @@
+
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --dark: #0f172a;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --background: #f8fafc;
+    --white: #ffffff;
+}
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+}
+
+
+
+
+a {
+    text-decoration: none;
+}
+
+
+
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+
+
+input {
+    font-family: inherit;
+}
+
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+
+
+
+input:focus {
+    outline: none;
+}
+
+
+
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+
+
+
+::selection {
+    background: #2563eb;
+    color: white;
+}
+
+
+
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+
+
+form {
+    width: 100%;
+}
+
+
+
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+
+.transaction-item {
+    animation: transactionAppear 0.3s ease-in-out;
+}
+
+
+@keyframes transactionAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+
+
+.bank-card {
+    transition: all 0.3s ease;
+}
+
+
+.bank-card:hover {
+    transform: translateY(-3px);
+}
+
+
+
+
+@media (max-width: 640px) {
+
+    body {
+        font-size: 14px;
+    }
+
+
+    input {
+        font-size: 16px;
+    }
+
+}
+
+
+/* ================= TABLET ================= */
+
+@media (min-width: 641px) and (max-width: 1024px) {
+
+    body {
+        font-size: 15px;
+    }
+
+}
+
+
+/* ================= REDUCED MOTION ================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}

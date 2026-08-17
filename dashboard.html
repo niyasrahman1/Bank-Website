@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NovaBank | Dashboard</title>
+
+
+    <!-- Tailwind CSS -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./style.css">
+
+
+    <!-- Google Font -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+
+    <style>
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+    </style>
+
+</head>
+
+
+<body class="bg-slate-50 text-slate-900">
+
+
+    <!-- =====================================================
+                         NAVBAR
+    ====================================================== -->
+
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+
+        <nav class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+
+            <div class="h-20 flex items-center justify-between">
+
+
+                <!-- BANK LOGO -->
+
+                <a href="dashboard.html" class="flex items-center gap-3">
+
+                    <div
+                        class="w-10 h-10 bg-blue-600 text-white rounded-xl flex items-center justify-center font-bold text-lg">
+
+                        N
+
+                    </div>
+
+
+                    <div>
+
+                        <h1 class="text-xl font-bold text-slate-900">
+                            NovaBank
+                        </h1>
+
+                        <p class="text-xs text-slate-500">
+                            Banking Made Simple
+                        </p>
+
+                    </div>
+
+                </a>
+
+
+
+                <!-- DESKTOP NAV -->
+
+                <div class="hidden sm:flex items-center gap-6">
+
+                    <span class="text-sm font-semibold text-blue-600">
+                        Dashboard
+                    </span>
+
+
+                    <button
+                        id="logoutBtn"
+                        type="button"
+                        class="px-5 py-2.5 bg-slate-900 text-white rounded-lg font-semibold hover:bg-slate-800 transition">
+
+                        Logout
+
+                    </button>
+
+                </div>
+
+
+
+                <!-- MOBILE LOGOUT -->
+
+                <button
+                    id="mobileLogoutBtn"
+                    type="button"
+                    class="sm:hidden px-4 py-2 bg-slate-900 text-white rounded-lg text-sm font-semibold">
+
+                    Logout
+
+                </button>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- =====================================================
+                         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-8">
+
+
+        <!-- =====================================================
+                         WELCOME SECTION
+        ====================================================== -->
+
+        <section class="mb-8">
+
+            <p class="text-blue-600 font-semibold text-sm">
+                ACCOUNT DASHBOARD
+            </p>
+
+
+            <h2 class="text-3xl sm:text-4xl font-bold mt-2">
+
+                Welcome back,
+                <span id="userName">
+                    User
+                </span>
+                👋
+
+            </h2>
+
+
+            <p class="text-slate-500 mt-2">
+
+                Manage your money and transactions from one place.
+
+            </p>
+
+        </section>
+
+
+
+        <!-- =====================================================
+                         ACCOUNT CARDS
+        ====================================================== -->
+
+        <section class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+
+            <!-- ================= BALANCE ================= -->
+
+            <div
+                class="bg-slate-900 text-white rounded-2xl p-6 shadow-lg">
+
+                <div class="flex items-center justify-between">
+
+                    <p class="text-slate-400 text-sm">
+                        Available Balance
+                    </p>
+
+
+                    <div
+                        class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center">
+
+                        ₹
+
+                    </div>
+
+                </div>
+
+
+                <h3
+                    id="balance"
+                    class="text-3xl font-bold mt-5">
+
+                    ₹0.00
+
+                </h3>
+
+
+                <p class="text-sm text-green-400 mt-3">
+                    Account is active
+                </p>
+
+            </div>
+
+
+
+            <!-- ================= ACCOUNT NUMBER ================= -->
+
+            <div
+                class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+
+                <div class="flex items-center justify-between">
+
+                    <p class="text-slate-500 text-sm">
+                        Account Number
+                    </p>
+
+
+                    <div
+                        class="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center">
+
+                        #
+
+                    </div>
+
+                </div>
+
+
+                <h3
+                    id="accountNumber"
+                    class="text-2xl font-bold mt-5 tracking-wider">
+
+                    ---- ----
+
+                </h3>
+
+
+                <p class="text-sm text-slate-500 mt-3">
+                    Savings Account
+                </p>
+
+            </div>
+
+
+
+            <!-- ================= ACCOUNT STATUS ================= -->
+
+            <div
+                class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+
+                <div class="flex items-center justify-between">
+
+                    <p class="text-slate-500 text-sm">
+                        Account Status
+                    </p>
+
+
+                    <div
+                        class="w-10 h-10 bg-green-50 text-green-600 rounded-xl flex items-center justify-center">
+
+                        ✓
+
+                    </div>
+
+                </div>
+
+
+                <h3
+                    id="accountStatus"
+                    class="text-2xl font-bold mt-5">
+
+                    Active
+
+                </h3>
+
+
+                <p class="text-sm text-green-600 mt-3">
+                    Your account is ready
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+                         MANAGE MONEY
+        ====================================================== -->
+
+        <section class="mt-10">
+
+
+            <div class="mb-6">
+
+                <h2 class="text-2xl font-bold">
+                    Manage Money
+                </h2>
+
+
+                <p class="text-slate-500 mt-1">
+                    Choose an action to manage your account.
+                </p>
+
+            </div>
+
+
+
+            <div class="grid lg:grid-cols-3 gap-6">
+
+
+
+                <!-- =================================================
+                             DEPOSIT
+                ================================================== -->
+
+                <div
+                    class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+
+                    <div
+                        class="w-12 h-12 bg-green-100 text-green-600 rounded-xl flex items-center justify-center text-xl font-bold">
+
+                        +
+
+                    </div>
+
+
+                    <h3 class="text-xl font-bold mt-5">
+                        Deposit Money
+                    </h3>
+
+
+                    <p class="text-sm text-slate-500 mt-2">
+
+                        Add money to your bank account.
+
+                    </p>
+
+
+                    <form
+                        id="depositForm"
+                        class="mt-5 space-y-4">
+
+
+                        <div>
+
+                            <label
+                                for="depositAmount"
+                                class="block text-sm font-semibold text-slate-700 mb-2">
+
+                                Amount
+
+                            </label>
+
+
+                            <input
+                                type="number"
+                                id="depositAmount"
+                                name="depositAmount"
+                                placeholder="Enter amount"
+                                min="1"
+                                step="0.01"
+                                required
+                                class="w-full px-4 py-3 border border-slate-300 rounded-xl outline-none focus:border-green-500 focus:ring-4 focus:ring-green-100 transition">
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="w-full py-3 bg-green-600 text-white rounded-xl font-semibold hover:bg-green-700 transition">
+
+                            Deposit
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+
+                <!-- =================================================
+                             WITHDRAW
+                ================================================== -->
+
+                <div
+                    class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+
+                    <div
+                        class="w-12 h-12 bg-red-100 text-red-600 rounded-xl flex items-center justify-center text-xl font-bold">
+
+                        −
+
+                    </div>
+
+
+                    <h3 class="text-xl font-bold mt-5">
+                        Withdraw Money
+                    </h3>
+
+
+                    <p class="text-sm text-slate-500 mt-2">
+
+                        Withdraw money from your account.
+
+                    </p>
+
+
+                    <form
+                        id="withdrawForm"
+                        class="mt-5 space-y-4">
+
+
+                        <div>
+
+                            <label
+                                for="withdrawAmount"
+                                class="block text-sm font-semibold text-slate-700 mb-2">
+
+                                Amount
+
+                            </label>
+
+
+                            <input
+                                type="number"
+                                id="withdrawAmount"
+                                name="withdrawAmount"
+                                placeholder="Enter amount"
+                                min="1"
+                                step="0.01"
+                                required
+                                class="w-full px-4 py-3 border border-slate-300 rounded-xl outline-none focus:border-red-500 focus:ring-4 focus:ring-red-100 transition">
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="w-full py-3 bg-red-600 text-white rounded-xl font-semibold hover:bg-red-700 transition">
+
+                            Withdraw
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+
+                <!-- =================================================
+                             TRANSFER
+                ================================================== -->
+
+                <div
+                    class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+
+                    <div
+                        class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl font-bold">
+
+                        →
+
+                    </div>
+
+
+                    <h3 class="text-xl font-bold mt-5">
+                        Transfer Money
+                    </h3>
+
+
+                    <p class="text-sm text-slate-500 mt-2">
+
+                        Transfer money to another account.
+
+                    </p>
+
+
+                    <form
+                        id="transferForm"
+                        class="mt-5 space-y-4">
+
+
+                        <!-- RECEIVER -->
+
+                        <div>
+
+                            <label
+                                for="receiverAccount"
+                                class="block text-sm font-semibold text-slate-700 mb-2">
+
+                                Receiver Account
+
+                            </label>
+
+
+                            <input
+                                type="text"
+                                id="receiverAccount"
+                                name="receiverAccount"
+                                placeholder="Enter account number"
+                                required
+                                class="w-full px-4 py-3 border border-slate-300 rounded-xl outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition">
+
+                        </div>
+
+
+
+                        <!-- AMOUNT -->
+
+                        <div>
+
+                            <label
+                                for="transferAmount"
+                                class="block text-sm font-semibold text-slate-700 mb-2">
+
+                                Amount
+
+                            </label>
+
+
+                            <input
+                                type="number"
+                                id="transferAmount"
+                                name="transferAmount"
+                                placeholder="Enter amount"
+                                min="1"
+                                step="0.01"
+                                required
+                                class="w-full px-4 py-3 border border-slate-300 rounded-xl outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition">
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="w-full py-3 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition">
+
+                            Transfer
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+                         TRANSACTION HISTORY
+        ====================================================== -->
+
+        <section class="mt-10">
+
+
+            <div
+                class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+
+
+                <!-- HEADER -->
+
+                <div
+                    class="p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+
+                    <div>
+
+                        <h2 class="text-xl font-bold">
+                            Recent Transactions
+                        </h2>
+
+
+                        <p class="text-sm text-slate-500 mt-1">
+
+                            Your latest account activity
+
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        id="clearTransactionsBtn"
+                        type="button"
+                        class="text-sm text-red-500 font-semibold hover:text-red-600">
+
+                        Clear History
+
+                    </button>
+
+                </div>
+
+
+
+                <!-- TRANSACTIONS WILL BE DISPLAYED HERE -->
+
+                <div
+                    id="transactions"
+                    class="divide-y divide-slate-100">
+
+
+                    <!-- EMPTY STATE -->
+
+                    <div
+                        id="emptyTransactions"
+                        class="p-10 text-center">
+
+                        <div
+                            class="w-14 h-14 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto text-xl">
+
+                            ₹
+
+                        </div>
+
+
+                        <h3 class="font-semibold text-slate-700 mt-4">
+
+                            No transactions yet
+
+                        </h3>
+
+
+                        <p class="text-sm text-slate-500 mt-1">
+
+                            Your deposit, withdrawal and transfer
+                            transactions will appear here.
+
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+                         QUICK ACTIONS
+        ====================================================== -->
+
+        <section class="mt-10">
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+
+                <!-- ACCOUNT DETAILS -->
+
+                <button
+                    id="accountDetailsBtn"
+                    type="button"
+                    class="bg-white border border-slate-200 rounded-xl p-5 text-left hover:shadow-md transition">
+
+                    <p class="text-sm text-slate-500">
+                        Account
+                    </p>
+
+
+                    <h3 class="font-bold mt-1">
+                        Account Details
+                    </h3>
+
+                </button>
+
+
+
+                <!-- CHANGE PASSWORD -->
+
+                <button
+                    id="changePasswordBtn"
+                    type="button"
+                    class="bg-white border border-slate-200 rounded-xl p-5 text-left hover:shadow-md transition">
+
+                    <p class="text-sm text-slate-500">
+                        Security
+                    </p>
+
+
+                    <h3 class="font-bold mt-1">
+                        Change Password
+                    </h3>
+
+                </button>
+
+
+
+                <!-- TRANSACTION HISTORY -->
+
+                <button
+                    id="transactionHistoryBtn"
+                    type="button"
+                    class="bg-white border border-slate-200 rounded-xl p-5 text-left hover:shadow-md transition">
+
+                    <p class="text-sm text-slate-500">
+                        Activity
+                    </p>
+
+
+                    <h3 class="font-bold mt-1">
+                        Transaction History
+                    </h3>
+
+                </button>
+
+
+
+                <!-- HOME -->
+
+                <a
+                    href="index.html"
+                    class="bg-white border border-slate-200 rounded-xl p-5 hover:shadow-md transition">
+
+                    <p class="text-sm text-slate-500">
+                        Navigation
+                    </p>
+
+
+                    <h3 class="font-bold mt-1">
+                        Back to Home
+                    </h3>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================================
+                         FOOTER
+    ====================================================== -->
+
+    <footer class="bg-white border-t border-slate-200 mt-12">
+
+        <div
+            class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-7 flex flex-col sm:flex-row items-center justify-between gap-3">
+
+
+            <div>
+
+                <p class="font-bold">
+                    NovaBank
+                </p>
+
+
+                <p class="text-sm text-slate-500 mt-1">
+
+                    Banking made simple and secure.
+
+                </p>
+
+            </div>
+
+
+            <p class="text-sm text-slate-500">
+
+                © 2026 NovaBank. All rights reserved.
+
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+<script src="./script.js"></script>
+</body>
+
+</html>
